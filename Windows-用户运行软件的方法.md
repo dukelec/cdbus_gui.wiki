@@ -25,6 +25,8 @@
 
 5. 在弹出的命令行窗口执行以下命令，然后敲回车：
 
+`python main.py -v`
+
 ![3](https://github.com/user-attachments/assets/0773dd22-cab9-4ef5-a9b3-c9630f886db7)
 
 6. 然后按照提示在浏览器中打开 http://localhost:8910 网址（请使用主流浏览器）。
