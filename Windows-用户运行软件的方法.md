@@ -4,7 +4,14 @@
 
 之所以这么繁琐，是因为 github 有毛病，网页下载不知道自动把子库也打包下载。
 
-2. 没有安装 python 的话，需要安装一下，然后通过 pip 命令安装依赖包（具体命令见 readme 描述）。
+2. 没有安装 python 的话，需要安装一下，然后通过 pip 命令安装依赖包。
+
+要确保安装 python 3.8 以上版本，下载地址： https://www.python.org/downloads/
+
+打开 windows cmd 窗口（非 python 窗口），输入以下命令安装依赖库：
+
+`pip install pythoncrc json5 websockets pyserial u-msgpack-python aiohttp IntelHex`
+
 
 3. 打开下载好的 cdbus_gui 目录：
 
