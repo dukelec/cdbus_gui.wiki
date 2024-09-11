@@ -1,5 +1,7 @@
 1. 使用 readme 提供的 git 命令下载 cdbus_gui, 使用普通 git 命令下载会漏下载 pycdnet 子目录的内容。
 
+`git clone --recurse-submodules https://github.com/dukelec/cdbus_gui.git`
+
 也可以在网页上打包下载 cdbus_gui 项目，另外再通过网页下载 pycdnet 项目，手动把下载的 pycdnet 替换掉 cdbus_gui 目录下的同名空目录。
 
 之所以这么繁琐，是因为 github 有毛病，网页下载不知道自动把子库也打包下载。
