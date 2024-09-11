@@ -1,4 +1,4 @@
-1. 使用下面的 git 命令下载 cdbus_gui, 不带 `--recurse-submodules` 参数会漏下载 pycdnet 子目录的内容。
+1. 使用下面的 git 命令下载 cdbus_gui 软件，不带 `--recurse-submodules` 参数会漏下载 pycdnet 子目录的内容。
 
 `git clone --recurse-submodules https://github.com/dukelec/cdbus_gui.git`
 
