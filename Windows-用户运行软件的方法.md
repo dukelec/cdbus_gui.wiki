@@ -18,4 +18,16 @@
 
 ![3](https://github.com/user-attachments/assets/0773dd22-cab9-4ef5-a9b3-c9630f886db7)
 
-6. 然后按照提示在浏览器中打开 http://localhost:8910 网址即可。
+6. 然后按照提示在浏览器中打开 http://localhost:8910 网址（请使用主流浏览器）。
+
+7. 输入对应的 COM 口，然后点右侧的 打开 / Open 按钮，确保状态显示 在线 / Online  
+（或者输入 vid pid 等任意可以匹配的字符串）
+
+![gui04](https://github.com/user-attachments/assets/b7d44d18-243a-4a0f-a934-4f1575235317)
+
+然后在下面列表随便输入一个名称，下拉框选择目标板子的配置文件，然后点右侧的 打开窗口 / Open Window 按钮。
+
+8. 在打开的页面，便可以读写寄存器：
+
+![gui05](https://github.com/user-attachments/assets/4c5d53c6-67c2-4faf-9c5b-392365e41ccb)
+
