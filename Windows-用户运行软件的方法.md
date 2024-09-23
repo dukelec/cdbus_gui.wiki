@@ -14,6 +14,8 @@
 
 `pip install pythoncrc json5 websockets pyserial u-msgpack-python aiohttp IntelHex`
 
+![Screenshot_2024-09-23_13-10-51](https://github.com/user-attachments/assets/73d6c486-9916-45f2-962b-c1ac79749142)
+
 
 3. 打开下载好的 cdbus_gui 目录：
 
