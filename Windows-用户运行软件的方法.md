@@ -1,6 +1,6 @@
-1. 使用下面的 git 命令下载 cdbus_gui 软件，不带 `--recurse-submodules` 参数会漏下载 pycdnet 子目录的内容。
+1. 使用下面的 git 命令下载 cdbus_gui 软件，不带 `--recursive` 参数会漏下载 pycdnet 子目录的内容。
 
-`git clone --recurse-submodules https://github.com/dukelec/cdbus_gui.git`
+`git clone --recursive https://github.com/dukelec/cdbus_gui.git`
 
 也可以在网页上打包下载 cdbus_gui 项目，另外再通过网页下载 pycdnet 项目，手动把下载的 pycdnet 替换掉 cdbus_gui 目录下的同名空目录。
 
@@ -9,6 +9,8 @@
 2. 没有安装 python 的话，需要安装一下，然后通过 pip 命令安装依赖包。
 
 要确保安装 python 3.8 以上版本，下载地址： https://www.python.org/downloads/
+
+安装 python 时，要勾选添加到环境变量。
 
 打开 windows cmd 窗口（非 python 窗口），输入以下命令安装依赖库：
 
