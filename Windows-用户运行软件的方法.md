@@ -12,7 +12,7 @@
 
 安装 python 时，要勾选添加到环境变量。
 
-打开 windows cmd 窗口（非 python 窗口），输入以下命令安装依赖库：
+python 安装好后，打开 windows cmd 窗口（非 python 窗口），输入以下命令安装依赖库：
 
 `pip install pythoncrc json5 websockets pyserial u-msgpack-python aiohttp IntelHex`
 
