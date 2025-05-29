@@ -38,14 +38,14 @@ python 安装好后，打开 windows cmd 窗口（非 python 窗口），输入�
 7. 输入对应的 COM 口，然后点右侧的 打开 / Open 按钮，确保状态显示 在线 / Online  
 （或者输入 vid pid 等任意可以匹配的字符串）
 
-![gui04](https://github.com/user-attachments/assets/b7d44d18-243a-4a0f-a934-4f1575235317)
+![Screenshot_2025-05-29_18-51-10](https://github.com/user-attachments/assets/8828a154-7cf8-4f2d-9851-a71ad5feeded)
 
 然后在下面列表随便输入一个名称，下拉框选择目标板子的配置文件，然后点右侧的 打开窗口 / Open Window 按钮。  
-（一般板子默认 id 为 fe，如果不是默认 id，只要改 fe 为其它即可，前面 `80:00:` 不改。）
+（一般板子默认 id 为 fe，如果不是默认 id，只要改 fe 为其它即可，前面 `00:00:` 不改。）
 
 （如果您的操作系统或浏览器当前语言是中文，则软件会自动显示中文界面。）
 
 8. 在打开的页面，便可以读写寄存器和其它操作：
 
-![gui05](https://github.com/user-attachments/assets/4c5d53c6-67c2-4faf-9c5b-392365e41ccb)
+![Screenshot_2025-05-29_18-48-40](https://github.com/user-attachments/assets/95685685-e7a6-4c42-beb6-fbd36e1d92e9)
 
