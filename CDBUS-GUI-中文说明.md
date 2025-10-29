@@ -37,6 +37,8 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
  - 修改的设置会自动保存。
  - 支持 ANSI 彩色字符显示。
 
+<img width="1226" height="1194" alt="00 index" src="https://github.com/user-attachments/assets/c81a0ad8-7d06-41b0-94b1-d8a3d088625a" />
+
 
 ### Device 页面
  - 显示用于读写的寄存器。
@@ -45,6 +47,10 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
  - 按 `R` 读取一组，按 `W` 写入一组。`Read All` / `Write All` 对所有组执行相应操作。
  - 支持数组和多种数据格式，可显示为十六进制（`H`）或字节数组（`B`）。
  - `R`/`W` 按钮上的小缺口表示寄存器间的空隙；写入前会先读取整组数据，以保持空隙中的数据不被修改。
+
+<img width="1226" height="1045" alt="01 reg" src="https://github.com/user-attachments/assets/c4239e8a-bb7f-4ee1-958c-52730966eeeb" />
+<img width="1226" height="428" alt="02 reg edit" src="https://github.com/user-attachments/assets/2df0d446-0e7a-475c-877b-7b8cbb0e747e" />
+
 
 #### 波形显示:
  - 支持实时显示与长时间数据记录，包括 FFT 可视化。
@@ -57,8 +63,15 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
  - 可通过 `dbg_raw_msk` 寄存器同时启动或停止多个波形。
  - 支持基于公式的波形（如下图 `u_cal` 所示）；修改或新增公式后，点击 `更新计算` 即可刷新波形。
 
+<img width="1226" height="1769" alt="03 log plot iap" src="https://github.com/user-attachments/assets/7a9ebabc-939d-45b4-b06b-53e29346fca8" />
+<img width="1226" height="465" alt="04 fft" src="https://github.com/user-attachments/assets/15af08d1-4d07-4598-a903-36484216e376" />
+
+
 #### 图片显示:
  - 预览来自设备发送的图像（如 JPEG 文件）。
+
+<img width="1226" height="999" alt="p8" src="https://github.com/user-attachments/assets/661a1245-4dc7-4053-8d1b-9f4a1a12c120" />
+
 
 #### IAP 升级 和 数据导入/导出:
  - IAP 支持回读校验、设备端 CRC 校验或无校验模式。
@@ -71,6 +84,86 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
  - "fmt" 字符串中带 "[]" 的表示数组，所有数据显示在同一个文本框中。
  - "{}" 表示结构体数组，每个数组元素对应一个文本框，文本框中包含该结构体的多个成员。
 
+**E.g.** `cdstep-v6.json`
+```json5
+{
+    "reg": {
+        // fmt: [c]: string, b: int8_t, B: uint8_t, h: int16_t, H: uint16_t, i: int32_t, I: uint32_t
+        //       q: int64_t, Q: uint64_t, f: float, d: double
+        // show: 0: normal, 1: hex, 2: bytes
+        "list": [
+            [ 0x0000, 2, "H", 1, "magic_code", "Magic code: 0xcdcd" ],
+            [ 0x0002, 2, "H", 1, "conf_ver", "Config version" ],
+            [ 0x0004, 1, "B", 0, "conf_from", "0: default config, 1: all from flash, 2: partly from flash" ],
+            [ 0x0005, 1, "B", 0, "do_reboot", "1: reboot to bl, 2: reboot to app" ],
+            [ 0x0007, 1, "b", 0, "save_conf", "Write 1 to save current config to flash" ],
+
+            [ 0x000c, 1, "B", 1, "bus_cfg_mac", "RS-485 port id, range: 0~254" ],
+            [ 0x0010, 4, "I", 0, "bus_cfg_baud_l", "RS-485 baud rate for first byte" ],
+            [ 0x0014, 4, "I", 0, "bus_cfg_baud_h", "RS-485 baud rate for follow bytes" ],
+            // ...
+
+            [ 0x00bc, 4, "i", 0, "tc_pos", "Set target position" ],
+            [ 0x00c0, 4, "I", 0, "tc_speed", "Set target speed" ],
+            [ 0x00c4, 4, "I", 0, "tc_accel", "Set target accel" ],
+            [ 0x00c8, 4, "I", 0, "tc_accel_emg", "Set emergency accel" ],
+
+            [ 0x00d4, 4, "f", 0, "pid_pos_kp", "" ],
+            [ 0x00d8, 4, "f", 0, "pid_pos_ki", "" ],
+            [ 0x00dc, 4, "f", 0, "pid_pos_kd", "" ],
+            [ 0x0100, 4, "i", 0, "cal_pos", "PID input position" ],
+            [ 0x0104, 4, "f", 0, "cal_speed", "PID output speed" ],
+
+            [ 0x0108, 1, "B", 0, "state", "0: disable drive, 1: enable drive" ],
+
+            // --------------- Follows are not writable: -------------------
+            [ 0x0109, 1, "B", 0, "tc_state", "t_curve: 0: stop, 1: run" ],
+            [ 0x010c, 4, "i", 0, "cur_pos", "Motor current position" ],
+            [ 0x0110, 4, "f", 0, "tc_vc", "Motor current speed" ],
+            [ 0x0114, 4, "f", 0, "tc_ac", "Motor current accel" ],
+
+            [ 0x0124, 4, "I", 0, "loop_cnt", "Count for plot" ],
+            [ 0x0128, 10, "[c]", 0, "string_test", "String test" ]
+        ],
+        
+        // button groups
+        "reg_r": [["magic_code","save_conf"],["bus_cfg_mac","bus_cfg_tx_pre_len"],["dbg_en"],["qxchg_mcast"],
+                  ["qxchg_set","qxchg_ret"],["dbg_raw_msk"],["dbg_raw[0]","dbg_raw[1]"],["ref_volt","lim_en"],
+                  ["tc_pos","tc_accel"],["tc_accel_emg"],["pid_pos_kp","pid_pos_kd"],["cal_pos","cal_speed"],
+                  ["state"],["tc_state","cur_pos"],["tc_vc","tc_ac"],["loop_cnt"],["string_test"]],
+        "reg_w": [["magic_code","conf_ver"],["do_reboot"],["save_conf"],["bus_cfg_mac"],["bus_cfg_baud_l","bus_cfg_baud_h"],
+                  ["bus_cfg_filter_m"],["bus_cfg_mode"],["bus_cfg_tx_permit_len","bus_cfg_tx_pre_len"],["dbg_en"],
+                  ["qxchg_mcast"],["qxchg_set","qxchg_ret"],["dbg_raw_msk"],["dbg_raw[0]","dbg_raw[1]"],
+                  ["ref_volt","md_val"],["set_home"],["lim_en"],["tc_pos"],["tc_speed","tc_accel"],["tc_accel_emg"],
+                  ["pid_pos_kp","pid_pos_kd"],["state"],["string_test"]],
+        "less_r": [["tc_pos","tc_accel"],["state","loop_cnt"]],
+        "less_w": [["tc_pos"],["tc_speed","tc_accel"],["state"]]
+    },
+    
+    "plot": {
+        "mask": "dbg_raw_msk",
+        "plots": [
+            {
+                // "color": ["black", "red", "green", ...]
+                "fmt": "I1.iBiiff",
+                "label": ["N", "tc_pos", "tc_state", "cal_pos", "cur_pos", "tc_vc", "tc_va"],
+                "cal": {
+                    "pos_err": "_d[4].at(-1) - _d[3].at(-1)" // data4 - data3
+                },
+                "fft": {
+                    "sample_rate": 5000,
+                    "size": 4096
+                }
+            }, {
+                "fmt": "I1.ifif",
+                "label": ["N", "pid target", "i_term", "last_in", "cal_speed"]
+            }
+        ]
+    },
+    
+    "iap": { "reboot": 0x0005, "keep_bl": 0x0006 }
+}
+```
 
 "reg_r" 和 "reg_w" 是默认的寄存器分组配置；可留空并在界面上编辑（编辑后浏览器调试窗口会打印出来；"less_r" 和 "less_w" 同样如此）。
 "plot" 数据的 "fmt" 对应两种数据包格式：
