@@ -60,7 +60,7 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
  - 支持触屏缩放与独立的 `X`/`Y` 轴缩放。
  - 双击可重置视图（自动适配缩放）；按住鼠标左键或中键可平移。
  - 可独立开关各通道，便于观察。
- - 可通过 `dbg_raw_msk` 寄存器同时启动或停止多个波形。
+ - 可通过 `dbg_raw_msk` 寄存器同时启动或停止多个波形窗口。
  - 支持基于公式的波形（如下图 `u_cal` 所示）；修改或新增公式后，点击 `更新计算` 即可刷新波形。
 
 <img width="1226" height="1769" alt="03 log plot iap" src="https://github.com/user-attachments/assets/7a9ebabc-939d-45b4-b06b-53e29346fca8" />
