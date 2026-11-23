@@ -1,5 +1,10 @@
 1. 打开 https://github.com/dukelec/cdbus_gui/releases 页面，下载顶部的 cdbus_gui_vX.X_win64.zip，解压后双击 `cdbus_gui.bat` 运行后台程序（正常会打开一个黑色的命令行窗口）。
 
+（仅支持 Windows 10 及以上的 64 位系统。）
+
+（如果有安装 python，也可以直接在源码目录执行 main.py 脚本，建议带 -d 参数。）
+
+
 2. 然后按照提示在浏览器中打开 http://localhost:8910 网址（请使用主流浏览器）。
 
 3. 输入对应的 COM 口，然后点右侧的 打开 / Open 按钮，确保状态显示 在线 / Online  
